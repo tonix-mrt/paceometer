@@ -218,7 +218,7 @@ function updateUI() {
     effectBadge.style.background = "rgba(56, 189, 248, 0.18)";
     effectBadge.style.color = "#38bdf8";
     effectCaption.textContent =
-      "Die Kurve flacht bereits deutlich ab: +10 km/h sparen nur noch einen Bruchteil der Zeit.";
+      `Die Kurve flacht bereits deutlich ab: +${deltaSpeed} km/h sparen nur noch einen Bruchteil der Zeit.`;
   } else if (ratio >= 8) {
     effectBadge.textContent = "Gering";
     effectBadge.style.background = "rgba(245, 158, 11, 0.18)";
@@ -309,7 +309,9 @@ function renderChart(speedA, speedB) {
 }
 
 speedSlider.addEventListener("input", updateUI);
+speedSlider.addEventListener("change", updateUI);
 deltaSlider.addEventListener("input", updateUI);
+deltaSlider.addEventListener("change", updateUI);
 
 distancePills.forEach((btn) => {
   btn.addEventListener("click", () => {
