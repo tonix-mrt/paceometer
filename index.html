@@ -82,34 +82,21 @@
       </div>
 
       <div class="sim-grid">
-        <!-- Paceometer Gauge -->
+        <!-- Classic Dual-Scale Car Tacho / Paceometer -->
         <div class="gauge-card">
-          <h3>Paceometer (Minuten pro <span class="dist-label">100 km</span>)</h3>
-          <svg id="paceGauge" viewBox="0 0 320 200" class="gauge-svg" aria-label="Paceometer Anzeige">
-            <!-- Background Arc -->
-            <path d="M 35 170 A 125 125 0 0 1 285 170" fill="none" stroke="#1e293b" stroke-width="22" stroke-linecap="round" />
-            <!-- Colored Progress Arc -->
-            <path id="gaugeArc" d="M 35 170 A 125 125 0 0 1 285 170" fill="none" stroke="url(#gaugeGrad)" stroke-width="22" stroke-linecap="round" />
-            <defs>
-              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#ef4444" />
-                <stop offset="45%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#10b981" />
-              </linearGradient>
-            </defs>
-            <!-- Needle -->
-            <g id="gaugeNeedle" transform="rotate(0, 160, 170)">
-              <line x1="160" y1="170" x2="160" y2="62" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
-              <circle cx="160" cy="170" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="3" />
-            </g>
-            <!-- Labels -->
-            <text x="35" y="193" fill="#94a3b8" font-size="11" text-anchor="middle">Langsam</text>
-            <text x="285" y="193" fill="#94a3b8" font-size="11" text-anchor="middle">Schnell</text>
-          </svg>
+          <div class="gauge-top">
+            <h3>Auto-Tacho mit doppelter Skala</h3>
+            <div class="mode-toggle" id="dialModeToggle" role="group" aria-label="Tacho-Skala wählen">
+              <button type="button" class="mode-btn active" data-mode="speed">km/h linear</button>
+              <button type="button" class="mode-btn" data-mode="pace">Zeit linear (Pace)</button>
+            </div>
+          </div>
 
-          <div class="gauge-readout">
-            <div class="readout-main" id="paceReadout">60,0 Min.</div>
-            <div class="readout-sub">Fahrzeit für <span class="dist-label">100 km</span> bei <span id="readoutSpeed">100</span> km/h</div>
+          <svg id="paceGauge" viewBox="0 0 360 320" class="gauge-svg" aria-label="Klassischer Auto-Tacho mit doppelter Skala"></svg>
+
+          <div class="gauge-legend">
+            <span class="legend-item"><span class="dot dot-speed"></span> Außen: km/h</span>
+            <span class="legend-item"><span class="dot dot-pace"></span> Innen: Min. pro <span class="dist-label">100 km</span></span>
           </div>
         </div>
 
