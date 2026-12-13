@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Das Paceometer-Prinzip – Warum schneller fahren immer weniger Zeit spart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Interaktive Erklärung</div>
+      <h1>Das Paceometer-Prinzip</h1>
+      <p class="subtitle">
+        Je schneller du bereits fährst, desto <strong>weniger Zeit</strong> sparst du mit jedem weiteren
+        Geschwindigkeitszuwachs. Ein <em>Paceometer</em> macht genau das sichtbar.
+      </p>
+      <a href="#simulator" class="cta-btn">Interaktiv ausprobieren ↓</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Intro / Concept -->
+    <section class="card intro-grid">
+      <div>
+        <h2>Was ist ein Paceometer?</h2>
+        <p>
+          Ein normaler Tacho zeigt die <strong>Geschwindigkeit</strong> in <code>km/h</code> an – also wie viele
+          Kilometer du in einer Stunde schaffst. Unser Gehirn denkt dabei oft linear:
+          <em>„+20 km/h mehr bringen immer ungefähr gleich viel Zeit.“</em>
+        </p>
+        <p>
+          Das ist ein Trugschluss (der sogenannte <strong>Time-Saving Bias</strong>). Ein
+          <strong>Paceometer</strong> dreht die Anzeige um und zeigt die <strong>Pace</strong>:
+          wie viele <strong>Minuten du für eine feste Strecke</strong> (z. B. 100 km) brauchst.
+        </p>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Der mathematische Kern</div>
+        <div class="formula">
+          <span>Zeit</span> = <span class="frac"><span class="num">Strecke (s)</span><span class="den">Geschwindigkeit (v)</span></span>
+        </div>
+        <p class="formula-note">
+          Weil die Geschwindigkeit im <strong>Nenner</strong> steht, sinkt die Fahrzeit nicht linear,
+          sondern entlang einer <strong>Hyperbel</strong>. Am Anfang fällt sie steil ab – bei hohem Tempo
+          wird die Kurve immer flacher.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Simulator -->
+    <section id="simulator" class="card simulator">
+      <div class="section-header">
+        <h2>Interaktiver Paceometer-Simulator</h2>
+        <p>Bewege den Regler und beobachte, wie viel Zeit dir <strong>+10 km/h mehr</strong> wirklich bringen.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="speedSlider">
+            Aktuelle Geschwindigkeit: <strong id="speedValue">100 km/h</strong>
+          </label>
+          <input type="range" id="speedSlider" min="30" max="220" step="5" value="100" />
+          <div class="slider-ticks">
+            <span>30 km/h</span>
+            <span>80 km/h</span>
+            <span>130 km/h</span>
+            <span>180 km/h</span>
+            <span>220 km/h</span>
+          </div>
+        </div>
+
+        <div class="control-group distance-group">
+          <label for="distanceSelect">Referenzstrecke:</label>
+          <div class="pill-group" id="distancePills" role="group" aria-label="Strecke wählen">
+            <button type="button" class="pill" data-distance="10">10 km</button>
+            <button type="button" class="pill" data-distance="50">50 km</button>
+            <button type="button" class="pill active" data-distance="100">100 km</button>
+            <button type="button" class="pill" data-distance="300">300 km</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Paceometer Gauge -->
+        <div class="gauge-card">
+          <h3>Paceometer (Minuten pro <span class="dist-label">100 km</span>)</h3>
+          <svg id="paceGauge" viewBox="0 0 320 200" class="gauge-svg" aria-label="Paceometer Anzeige">
+            <!-- Background Arc -->
+            <path d="M 35 170 A 125 125 0 0 1 285 170" fill="none" stroke="#1e293b" stroke-width="22" stroke-linecap="round" />
+            <!-- Colored Progress Arc -->
+            <path id="gaugeArc" d="M 35 170 A 125 125 0 0 1 285 170" fill="none" stroke="url(#gaugeGrad)" stroke-width="22" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ef4444" />
+                <stop offset="45%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <!-- Needle -->
+            <g id="gaugeNeedle" transform="rotate(0, 160, 170)">
+              <line x1="160" y1="170" x2="160" y2="62" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+              <circle cx="160" cy="170" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="3" />
+            </g>
+            <!-- Labels -->
+            <text x="35" y="193" fill="#94a3b8" font-size="11" text-anchor="middle">Langsam</text>
+            <text x="285" y="193" fill="#94a3b8" font-size="11" text-anchor="middle">Schnell</text>
+          </svg>
+
+          <div class="gauge-readout">
+            <div class="readout-main" id="paceReadout">60,0 Min.</div>
+            <div class="readout-sub">Fahrzeit für <span class="dist-label">100 km</span> bei <span id="readoutSpeed">100</span> km/h</div>
+          </div>
+        </div>
+
+        <!-- Savings Highlight -->
+        <div class="savings-card">
+          <h3>Was bringen +10 km/h mehr?</h3>
+          <div class="comparison-row">
+            <div class="comp-box">
+              <span class="comp-label">Aktuell</span>
+              <span class="comp-speed" id="compSpeedA">100 km/h</span>
+              <span class="comp-time" id="compTimeA">60,0 Min.</span>
+            </div>
+            <div class="comp-arrow">→</div>
+            <div class="comp-box highlight">
+              <span class="comp-label">+10 km/h schneller</span>
+              <span class="comp-speed" id="compSpeedB">110 km/h</span>
+              <span class="comp-time" id="compTimeB">54,5 Min.</span>
+            </div>
+          </div>
+
+          <div class="saved-banner">
+            <span class="saved-label">Zeitersparnis auf <span class="dist-label">100 km</span>:</span>
+            <span class="saved-value" id="savedTime">5 Min. 27 Sek.</span>
+          </div>
+
+          <div class="efficiency-meter">
+            <div class="meter-header">
+              <span>Effekt dieser +10 km/h</span>
+              <span id="effectBadge" class="effect-tag">Mittel</span>
+            </div>
+            <div class="meter-track">
+              <div id="effectBar" class="meter-fill" style="width: 30%"></div>
+            </div>
+            <p class="meter-caption" id="effectCaption">
+              Verglichen mit dem Sprung von 30 auf 40 km/h sparst du hier nur noch einen Bruchteil der Zeit.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hyperbola Chart -->
+      <div class="chart-wrapper">
+        <div class="chart-header">
+          <h3>Die Zeit-Geschwindigkeits-Kurve (Hyperbel)</h3>
+          <p>Der markierte Bereich zeigt deinen Sprung um <strong>+10 km/h</strong>. Sieh, wie flach die Kurve rechts wird!</p>
+        </div>
+        <svg id="hyperbolaChart" viewBox="0 0 760 280" class="chart-svg" aria-label="Diagramm Fahrzeit gegen Geschwindigkeit"></svg>
+      </div>
+    </section>
+
+    <!-- Concrete Examples -->
+    <section class="card">
+      <h2>Der Aha-Effekt in Zahlen (pro 100 km)</h2>
+      <p class="section-intro">
+        Immer derselbe Schritt von <strong>+10 km/h</strong> – aber ein völlig anderes Ergebnis:
+      </p>
+      <div class="examples-grid">
+        <div class="example-card high">
+          <div class="ex-step">50 → 60 km/h</div>
+          <div class="ex-saved">20,0 Min.</div>
+          <div class="ex-desc">Enorme Ersparnis (von 120 auf 100 Min.)</div>
+        </div>
+        <div class="example-card medium">
+          <div class="ex-step">100 → 110 km/h</div>
+          <div class="ex-saved">5,5 Min.</div>
+          <div class="ex-desc">Nur noch gut ein Viertel davon</div>
+        </div>
+        <div class="example-card low">
+          <div class="ex-step">130 → 140 km/h</div>
+          <div class="ex-saved">3,3 Min.</div>
+          <div class="ex-desc">Kaum spürbar – eine kurze Ampelpause</div>
+        </div>
+        <div class="example-card tiny">
+          <div class="ex-step">180 → 190 km/h</div>
+          <div class="ex-saved">1,8 Min.</div>
+          <div class="ex-desc">Minimaler Gewinn bei massiv höherem Risiko</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why it matters -->
+    <section class="card takeaway-grid">
+      <div>
+        <h2>Warum das im Alltag wichtig ist</h2>
+        <ul class="takeaway-list">
+          <li>
+            <strong>Weniger Stress, fast gleiche Ankunftszeit:</strong> Auf der Autobahn spart der Unterschied zwischen
+            130 km/h und 160 km/h auf 100 km nur etwa <strong>8,7 Minuten</strong> – vorausgesetzt, du musst nie bremsen.
+          </li>
+          <li>
+            <strong>Luftwiderstand wächst quadratisch:</strong> Während die Zeitersparnis immer kleiner wird, steigt der
+            Luftwiderstand mit dem Quadrat der Geschwindigkeit (<em>v²</em>). Der Verbrauch und Bremsweg explodieren.
+          </li>
+          <li>
+            <strong>Umgekehrt gilt auch:</strong> Wer bei niedrigem Tempo (z. B. Stau oder Baustelle) ausgebremst wird,
+            verliert überproportional viel Zeit – das lässt sich später durch Rasen kaum aufholen.
+          </li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <h3>Merksatz für unterwegs</h3>
+        <blockquote>
+          „Verdoppelst du dein Tempo, halbierst du die Fahrzeit. Aber jede weitere 10 km/h bringen immer weniger –
+          weil du schon schnell bist.“
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Interaktive Erklärung des Paceometer-Prinzips · Berechnet mit <code>t = s / v</code></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
