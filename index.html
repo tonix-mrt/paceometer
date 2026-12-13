@@ -52,7 +52,7 @@
     <section id="simulator" class="card simulator">
       <div class="section-header">
         <h2>Interaktiver Paceometer-Simulator</h2>
-        <p>Bewege den Regler und beobachte, wie viel Zeit dir <strong>+10 km/h mehr</strong> wirklich bringen.</p>
+        <p>Bewege die Regler und beobachte, wie viel Zeit dir <strong>+<span class="delta-label">10</span> km/h mehr</strong> wirklich bringen.</p>
       </div>
 
       <div class="controls-bar">
@@ -67,6 +67,20 @@
             <span>130 km/h</span>
             <span>180 km/h</span>
             <span>220 km/h</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="deltaSlider">
+            Geschwindigkeitserhöhung: <strong id="deltaValue">+10 km/h</strong>
+          </label>
+          <input type="range" id="deltaSlider" min="5" max="80" step="5" value="10" />
+          <div class="slider-ticks">
+            <span>+5</span>
+            <span>+20</span>
+            <span>+40</span>
+            <span>+60</span>
+            <span>+80 km/h</span>
           </div>
         </div>
 
@@ -102,7 +116,7 @@
 
         <!-- Savings Highlight -->
         <div class="savings-card">
-          <h3>Was bringen +10 km/h mehr?</h3>
+          <h3>Was bringen +<span class="delta-label">10</span> km/h mehr?</h3>
           <div class="comparison-row">
             <div class="comp-box">
               <span class="comp-label">Aktuell</span>
@@ -111,7 +125,7 @@
             </div>
             <div class="comp-arrow">→</div>
             <div class="comp-box highlight">
-              <span class="comp-label">+10 km/h schneller</span>
+              <span class="comp-label">+<span class="delta-label">10</span> km/h schneller</span>
               <span class="comp-speed" id="compSpeedB">110 km/h</span>
               <span class="comp-time" id="compTimeB">54,5 Min.</span>
             </div>
@@ -124,14 +138,14 @@
 
           <div class="efficiency-meter">
             <div class="meter-header">
-              <span>Effekt dieser +10 km/h</span>
+              <span>Effekt dieser +<span class="delta-label">10</span> km/h</span>
               <span id="effectBadge" class="effect-tag">Mittel</span>
             </div>
             <div class="meter-track">
               <div id="effectBar" class="meter-fill" style="width: 30%"></div>
             </div>
             <p class="meter-caption" id="effectCaption">
-              Verglichen mit dem Sprung von 30 auf 40 km/h sparst du hier nur noch einen Bruchteil der Zeit.
+              Verglichen mit dem Sprung ab 30 km/h sparst du hier nur noch einen Bruchteil der Zeit.
             </p>
           </div>
         </div>
@@ -141,7 +155,7 @@
       <div class="chart-wrapper">
         <div class="chart-header">
           <h3>Die Zeit-Geschwindigkeits-Kurve (Hyperbel)</h3>
-          <p>Der markierte Bereich zeigt deinen Sprung um <strong>+10 km/h</strong>. Sieh, wie flach die Kurve rechts wird!</p>
+          <p>Der markierte Bereich zeigt deinen Sprung um <strong>+<span class="delta-label">10</span> km/h</strong>. Sieh, wie flach die Kurve rechts wird!</p>
         </div>
         <svg id="hyperbolaChart" viewBox="0 0 760 280" class="chart-svg" aria-label="Diagramm Fahrzeit gegen Geschwindigkeit"></svg>
       </div>

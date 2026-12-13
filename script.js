@@ -1,5 +1,8 @@
 const speedSlider = document.getElementById("speedSlider");
 const speedValue = document.getElementById("speedValue");
+const deltaSlider = document.getElementById("deltaSlider");
+const deltaValue = document.getElementById("deltaValue");
+const deltaLabels = document.querySelectorAll(".delta-label");
 const distancePills = document.querySelectorAll("#distancePills .pill");
 const distLabels = document.querySelectorAll(".dist-label");
 const modeButtons = document.querySelectorAll("#dialModeToggle .mode-btn");
@@ -21,7 +24,6 @@ let currentDistance = 100; // km
 let dialMode = "speed"; // "speed" (km/h linear) | "pace" (Min/dist linear)
 const MIN_V = 30;
 const MAX_V = 220;
-const STEP = 10; // +10 km/h comparison
 
 // Classic car dial sweep: -135 deg (bottom-left) to +135 deg (bottom-right)
 const START_ANGLE = -135;
@@ -183,16 +185,19 @@ function renderDial(speedA, speedB) {
 
 function updateUI() {
   const speedA = Number(speedSlider.value);
-  const speedB = speedA + STEP;
+  const deltaSpeed = Number(deltaSlider.value);
+  const speedB = speedA + deltaSpeed;
 
   const timeA = minutesFor(currentDistance, speedA);
   const timeB = minutesFor(currentDistance, speedB);
   const saved = timeA - timeB;
 
-  const maxSaved = minutesFor(currentDistance, 30) - minutesFor(currentDistance, 40);
+  const maxSaved = minutesFor(currentDistance, 30) - minutesFor(currentDistance, 30 + deltaSpeed);
   const ratio = Math.min(100, Math.max(2, (saved / maxSaved) * 100));
 
   speedValue.textContent = `${speedA} km/h`;
+  deltaValue.textContent = `+${deltaSpeed} km/h`;
+  deltaLabels.forEach((el) => (el.textContent = `${deltaSpeed}`));
   distLabels.forEach((el) => (el.textContent = `${currentDistance} km`));
 
   compSpeedA.textContent = `${speedA} km/h`;
@@ -243,7 +248,7 @@ function renderChart(speedA, speedB) {
   const plotH = H - padT - padB;
 
   const minV = 30;
-  const maxV = 230;
+  const maxV = Math.max(230, speedB + 10);
   const maxT = minutesFor(currentDistance, minV);
 
   const xOf = (v) => padL + ((v - minV) / (maxV - minV)) * plotW;
@@ -304,6 +309,7 @@ function renderChart(speedA, speedB) {
 }
 
 speedSlider.addEventListener("input", updateUI);
+deltaSlider.addEventListener("input", updateUI);
 
 distancePills.forEach((btn) => {
   btn.addEventListener("click", () => {
